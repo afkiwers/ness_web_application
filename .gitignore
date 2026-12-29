@@ -208,6 +208,7 @@ __marimo__/
 .idea/
 NessWebServer/static-files/
 *.tar
+# docker save/load leaves temp image tars with a numeric suffix, e.g. .tmp-foo.tar881665243
+*.tar[0-9]*
 *.code-workspace
 .claude/
-*.tar015556771
