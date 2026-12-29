@@ -9,7 +9,26 @@ SERVER_HOST="192.168.10.8"
 SERVER_USER="afkiwers"
 SERVER_PATH="/volume1/docker/ness2web"
 PROJECT_NAME="ness_web"
+# Optional: set to your SSH private key path if not using the default key.
+# SSH_KEY="/c/Users/iwers/.ssh/id_rsa"
+SSH_KEY=""
 # ──────────────────────────────────────────────────────────────────────────────
+
+if [ -n "$SSH_KEY" ]; then
+  SSH="ssh -i $SSH_KEY -o LogLevel=ERROR"
+  SCP="scp -O -i $SSH_KEY -o LogLevel=ERROR"
+else
+  SSH="ssh -o LogLevel=ERROR"
+  SCP="scp -O -o LogLevel=ERROR"
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=deploy-common.sh
+. "${SCRIPT_DIR}/deploy-common.sh"
+# Ask for the key passphrase once. (Connection multiplexing is a no-op on Git Bash, where OpenSSH
+# has no unix-socket support, but the loaded agent still means the passphrase is entered only once.)
+unlock_ssh_key
+setup_ssh_mux
 
 # Git Bash (MSYS) auto-converts POSIX-style paths into Windows paths when
 # they're passed to a native Windows executable — which `docker.exe` is.
@@ -37,13 +56,13 @@ docker save -o "$TAR_FILE" \
   ness_web:nginx
 
 echo "[3/5] Transferring to Synology ($(du -sh "$TAR_FILE" | cut -f1))..."
-ssh "${SERVER_USER}@${SERVER_HOST}" "mkdir -p ${SERVER_PATH}"
-scp -O "$TAR_FILE" "${SERVER_USER}@${SERVER_HOST}:${SERVER_PATH}/"
-scp -O docker-compose.synology.yml "${SERVER_USER}@${SERVER_HOST}:${SERVER_PATH}/"
-scp -O .env "${SERVER_USER}@${SERVER_HOST}:${SERVER_PATH}/"
+$SSH "${SERVER_USER}@${SERVER_HOST}" "mkdir -p ${SERVER_PATH}"
+$SCP "$TAR_FILE" "${SERVER_USER}@${SERVER_HOST}:${SERVER_PATH}/"
+$SCP docker-compose.synology.yml "${SERVER_USER}@${SERVER_HOST}:${SERVER_PATH}/"
+$SCP .env "${SERVER_USER}@${SERVER_HOST}:${SERVER_PATH}/"
 
 echo "[4/5] Loading images and restarting on Synology..."
-ssh "${SERVER_USER}@${SERVER_HOST}" bash <<EOF
+$SSH "${SERVER_USER}@${SERVER_HOST}" bash <<EOF
   set -e
   export PATH="\$PATH:/usr/local/bin:/var/packages/ContainerManager/target/bin:/var/packages/Docker/target/usr/bin"
 
