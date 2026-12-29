@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>503 Service unavailable · Ness</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0d'/%3E%3Cpath d='M32 8l18 6v12c0 12-8 20-18 24-10-4-18-12-18-24V14z' fill='none' stroke='%23ffc107' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f1f5f9;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1.5rem;
+  background:radial-gradient(900px 420px at 50% -8%,#2a1a00 0,transparent 65%),#0d0d0d}
+.card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.45);max-width:520px;width:100%;padding:2rem 2rem 1.6rem;text-align:center}
+.scene{width:100%;max-width:330px;height:auto;display:block;margin:0 auto .4rem;overflow:visible}
+.code{font-size:4.2rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin:.2rem 0 .3rem;
+  background:linear-gradient(135deg,#ffc107,#e65100);-webkit-background-clip:text;background-clip:text;color:transparent}
+.label{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#adb5bd;background:#2a2a2a;border-radius:999px;padding:.25rem .7rem}
+h1{font-size:1.45rem;margin:.9rem 0 .5rem;letter-spacing:-.01em;color:#fff}
+p{color:#adb5bd;line-height:1.55;margin:.4rem 0}
+.quip{font-style:italic;color:#6c757d;font-size:.9rem}
+.armed{display:flex;gap:.55rem;align-items:flex-start;text-align:left;background:#0f1f14;border:1px solid #1f6b3b;color:#bbf7d0;border-radius:12px;padding:.7rem .9rem;margin:1rem 0 0;font-size:.9rem;line-height:1.45}
+.armed b{font-weight:600;color:#dcfce7}
+.actions{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:.95rem;border-radius:10px;padding:.6rem 1.2rem;border:1px solid #3a3a3a;color:#e9ecef;background:#222}
+.btn:hover{background:#2a2a2a}
+.btn.primary{background:#e65100;border-color:#e65100;color:#fff;box-shadow:0 2px 6px rgba(230,81,0,.35)}
+.btn.primary:hover{background:#c64600}
+.foot{margin-top:1.4rem;font-size:.8rem;color:#6c757d}
+/* Artwork motion */
+.house{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.spark{animation:flicker 1.3s steps(2,end) infinite;transform-origin:center}
+.spark.s2{animation-delay:.45s}.spark.s3{animation-delay:.85s}
+@keyframes flicker{0%,100%{opacity:0}50%{opacity:1}}
+.zz{animation:float 3s ease-in-out infinite;opacity:0}
+.zz.z2{animation-delay:1s}.zz.z3{animation-delay:2s}
+@keyframes float{0%{opacity:0;transform:translate(0,6px)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
+.led{animation:pulse 1.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.blink{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.house,.spark,.zz,.led,.blink{animation:none}.spark,.zz{opacity:1}}
+@media (max-width:420px){.card{padding:1.5rem 1.2rem 1.2rem}.code{font-size:3.4rem}}
+</style></head>
+<body><main class="card">
+<svg class="scene" viewBox="0 0 330 150" role="img" aria-label="An alarm keypad keeping watch over a house">
+  <ellipse cx="165" cy="140" rx="140" ry="7" fill="#151515"/>
+  
+  <rect x="22" y="18" width="108" height="114" rx="24" fill="#202020" stroke="#3a3a3a" stroke-width="3"/>
+  <circle cx="76" cy="66" r="34" fill="#141414" stroke="#ffc107" stroke-width="3"/>
+  
+    <path d="M58 60q6 5 12 0M82 60q6 5 12 0" stroke="#ffc107" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  
+  <ellipse cx="76" cy="83" rx="4" ry="3" fill="#ffc107"/>
+  
+  
+  <circle class="led" cx="42" cy="30" r="4" fill="#4ade80"/>
+  <g fill="#3a3a3a"><circle cx="58" cy="114" r="5"/><circle cx="76" cy="114" r="5"/><circle cx="94" cy="114" r="5"/></g>
+  
+    <text class="zz" x="122" y="30" font-size="16" font-weight="700" fill="#ffc107">z</text>
+    <text class="zz z2" x="134" y="18" font-size="13" font-weight="700" fill="#ffc107">z</text>
+    <text class="zz z3" x="144" y="8" font-size="10" font-weight="700" fill="#ffc107">z</text>
+  
+  
+  <g class="house">
+    <path d="M196 78l32-26 32 26" fill="none" stroke="#e65100" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="204" y="76" width="48" height="46" rx="4" fill="#202020" stroke="#3a3a3a" stroke-width="3"/>
+    <rect x="221" y="96" width="14" height="26" rx="2" fill="#141414" stroke="#3a3a3a" stroke-width="2"/>
+    <circle cx="228" cy="88" r="4" fill="#ffc107"/>
+  </g>
+</svg>
+<div class="code">503</div>
+<span class="label">Service unavailable</span>
+<h1>Back on watch shortly</h1>
+<p>We are doing some maintenance or are very busy right now. Please try again in a few minutes.</p>
+<p class="quip">Just testing the siren.</p>
+<div class="armed"><span aria-hidden="true">🛡️</span><span><b>Alarm still armed?</b> Your Ness system keeps watching your home on its own. This is only the web dashboard — nothing here changes your alarm.</span></div>
+<div class="actions">
+  <a class="btn primary" href="">Try again</a>
+  
+  
+  <a class="btn" href="/">Go to the start page</a>
+</div>
+<div class="foot">Ness · Error 503</div>
+</main></body></html>
