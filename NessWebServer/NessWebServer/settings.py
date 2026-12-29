@@ -187,7 +187,7 @@ WHITENOISE_USE_FINDERS = True  # Serve from STATICFILES_DIRS without collectstat
 
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'web_resources', 'static'),
-    os.path.join(BASE_DIR, 'error_page', 'static'),
+    # error_page has no static files: its error page is self-contained (inline CSS + SVG).
     os.path.join(BASE_DIR, 'ness_comms', 'static'),
 ]
 
