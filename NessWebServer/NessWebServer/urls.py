@@ -24,6 +24,7 @@ from django.contrib.auth import views as auth_views
 from NessWebServer import settings
 from NessWebServer.api.router import api_logout, main_router
 from users.views import locked_out
+from error_page import errors as error_pages
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -48,10 +49,16 @@ urlpatterns = [
         template_name='sw.js',
         content_type='application/javascript',
     ), name='sw'),
+
+    # Preview every friendly error page (superusers only, or anyone in DEBUG).
+    path('error-preview/', error_pages.preview, name='error-preview'),
 ]
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
-handler404 = 'error_page.views.handler404'
-handler500 = 'error_page.views.handler500'
+# Friendly error pages (see error_page/errors.py). CSRF_FAILURE_VIEW is set in settings.
+handler400 = 'error_page.errors.bad_request'
+handler403 = 'error_page.errors.permission_denied'
+handler404 = 'error_page.errors.page_not_found'
+handler500 = 'error_page.errors.server_error'

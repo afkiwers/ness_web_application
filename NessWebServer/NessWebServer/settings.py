@@ -52,7 +52,17 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'axes.middleware.AxesMiddleware',
+    # Gives a friendly page to empty error responses (e.g. a 405 from a wrong
+    # HTTP method) that a browser would otherwise show blank. Innermost on
+    # purpose, so it sees the response straight out of the view.
+    'error_page.errors.ErrorPageMiddleware',
 ]
+
+# Shown on the friendly error pages (error_page/errors.py).
+BRAND_NAME = env('BRAND_NAME', default='Ness')
+
+# Render a friendly page on CSRF failure instead of Django's bare 403.
+CSRF_FAILURE_VIEW = 'error_page.errors.csrf_failure'
 
 AUTH_USER_MODEL = 'users.CustomUser'
 

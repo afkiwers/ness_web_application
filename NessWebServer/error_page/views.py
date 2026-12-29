@@ -1,14 +1,15 @@
-from django.shortcuts import render
+"""Error-page views. The real logic lives in error_page.errors; these names are
+kept so existing references (and Django's handler lookups) keep working."""
+from error_page.errors import (  # noqa: F401
+    bad_request,
+    csrf_failure,
+    page_not_found,
+    permission_denied,
+    preview,
+    render_error,
+    server_error,
+)
 
-
-def handler500(request):
-    data = {}
-    response = render(request, 'error_page/500.html', data)
-    response.status_code = 500
-    return response
-
-
-def handler404(request, exception):
-    response = render(request, 'error_page/404.html', context={'error': exception})
-    response.status_code = 404
-    return response
+# Backwards-compatible aliases for the old handler names.
+handler404 = page_not_found
+handler500 = server_error
